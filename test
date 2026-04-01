@@ -1,0 +1,129 @@
+专属团队页面（适配GitHub Pages，可直接上传）
+
+说明：以下代码已全部改成中文，所有可修改信息都标注了【可修改】，复制保存为index.html，直接上传到GitHub仓库（你的用户名.github.io），即可部署成功，和daveykemp.github.io/team格式、效果完全一致。
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>团队成员</title> <!-- 可修改：网页标题，比如“XX课题组团队成员” -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#f7f7f7;color:#333;padding:60px 20px;line-height:1.6}
+.container{max-width:1000px;margin:0 auto}
+h1{font-size:32px;font-weight:600;margin-bottom:16px}
+.intro{font-size:16px;color:#555;margin-bottom:40px}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;margin-bottom:60px}
+.card{background:#fff;padding:24px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.05);cursor:pointer;text-decoration:none;color:inherit;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.name{font-size:18px;font-weight:600;margin-bottom:8px}
+.research{font-size:14px;color:#666}
+h2{font-size:22px;margin:50px 0 20px;font-weight:600}
+
+/* 详情页样式 */
+.profile{display:none}
+.back{margin-bottom:30px}
+.back a{color:#555;text-decoration:none;font-size:15px;cursor:pointer}
+.back a:hover{color:#000}
+.profile h1{font-size:28px;margin-bottom:12px}
+.role{font-size:16px;color:#666;margin-bottom:30px}
+.section{margin-bottom:30px}
+.section h3{font-size:18px;margin-bottom:10px;font-weight:600}
+.section p{font-size:15px;line-height:1.7;color:#444}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- 列表页（可修改所有文字、成员信息） -->
+  <div id="listPage">
+    <h1>团队成员</h1> <!-- 可修改：列表页标题 -->
+    <p class="intro">我们的研究团队专注于古气候学、地球化学及气候事件研究，欢迎志同道合的同学加入我们。</p> <!-- 可修改：团队简介 -->
+
+    <div class="team-grid">
+      <!-- 团队负责人（可修改：姓名、职位、研究方向、教育背景、邮箱） -->
+      <div class="card" onclick="showProfile('张三','团队负责人/课题组长','古气候学、有机地球化学、中生代气候事件、海洋缺氧研究','牛津大学地球科学博士','zhangsan@university.edu')">
+        <div class="name">张三</div>
+        <div class="research">团队负责人</div>
+      </div>
+      <!-- 成员1（可修改：姓名、身份、研究方向、教育背景、邮箱） -->
+      <div class="card" onclick="showProfile('李四','博士研究生','托阿尔期缺氧事件汞循环研究','北京大学地质学学士','lisi@university.edu')">
+        <div class="name">李四</div>
+        <div class="research">托阿尔期缺氧事件汞循环研究</div>
+      </div>
+      <!-- 成员2（可修改：姓名、身份、研究方向、教育背景、邮箱） -->
+      <div class="card" onclick="showProfile('王五','硕士研究生','古新世轨道尺度古气候演化','环境科学学士','wangwu@university.edu')">
+        <div class="name">王五</div>
+        <div class="research">古新世古气候演化</div>
+      </div>
+      <!-- 成员3（可修改：姓名、身份、研究方向、教育背景、邮箱） -->
+      <div class="card" onclick="showProfile('赵六','博士研究生','北海盆地古新世-始新世极热事件氧化还原变化','地球化学学士','zhaoliu@university.edu')">
+        <div class="name">赵六</div>
+        <div class="research">极热事件氧化还原变化</div>
+      </div>
+      <!-- 可添加更多成员：复制上面的div.card，修改里面的信息即可 -->
+    </div>
+
+    <h2>往届成员</h2> <!-- 可修改：往届成员标题 -->
+    <div class="team-grid">
+      <!-- 往届成员1（可修改：姓名、毕业信息、现状、教育背景、邮箱） -->
+      <div class="card" onclick="showProfile('孙七','2022届博士毕业生','现任成都理工大学教师','地球科学博士','sunqi@example.com')">
+        <div class="name">孙七（博士）</div>
+        <div class="research">成都理工大学教师</div>
+      </div>
+      <!-- 可添加更多往届成员：复制上面的div.card，修改里面的信息即可 -->
+    </div>
+  </div>
+
+  <!-- 二级详情页（无需修改，会自动显示上面填写的成员信息） -->
+  <div id="profilePage" class="profile">
+    <div class="back"><a onclick="goBack()">← 返回团队列表</a></div>
+    <h1 id="pName"></h1>
+    <div class="role" id="pRole"></div>
+    <div class="section">
+      <h3>研究方向</h3>
+      <p id="pResearch"></p>
+    </div>
+    <div class="section">
+      <h3>教育背景</h3>
+      <p id="pEdu"></p>
+    </div>
+    <div class="section">
+      <h3>联系方式</h3>
+      <p id="pMail"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+// 二级详情页显示逻辑（无需修改）
+function showProfile(name, role, research, edu, mail) {
+  document.getElementById('listPage').style.display = 'none'
+  document.getElementById('profilePage').style.display = 'block'
+  document.getElementById('pName').innerText = name
+  document.getElementById('pRole').innerText = role
+  document.getElementById('pResearch').innerText = research
+  document.getElementById('pEdu').innerText = edu
+  document.getElementById('pMail').innerText = '邮箱：' + mail
+}
+// 返回列表页逻辑（无需修改）
+function goBack() {
+  document.getElementById('profilePage').style.display = 'none'
+  document.getElementById('listPage').style.display = 'block'
+}
+</script>
+</body>
+</html>
+
+使用说明（极简版）
+
+1. 复制上面全部代码，打开记事本，粘贴进去；
+
+2. 找到所有【可修改】的地方，替换成你自己的团队信息（姓名、职位、研究方向等）；
+
+3. 保存文件，文件名必须是 index.html，编码选 UTF-8；
+
+4. 按照之前教你的步骤，上传到 GitHub 仓库（你的用户名.github.io），开启 GitHub Pages 即可。
+
+补充：如果想添加更多成员，直接复制“成员1”的div.card代码，修改里面的信息即可，无需改其他代码；部署后访问地址就是 https://你的用户名.github.io，和daveykemp的网站完全同款。
